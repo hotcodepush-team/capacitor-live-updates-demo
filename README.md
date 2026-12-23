@@ -40,13 +40,13 @@ The app starts on `v1` and downloads `v2` on its first sync, the release `main` 
 
 ## Tech stack
 
-Capacitor 8, Vite and TypeScript without a frontend framework, the HotCodePush Capacitor SDK, Maestro for the device flows.
+Capacitor 9, Vite and TypeScript without a frontend framework, the HotCodePush Capacitor SDK, Maestro for the device flows.
 
 ## Getting started
 
 ### Prerequisites
 
-Node 24, as `.nvmrc` names it, and Xcode or Android Studio. A HotCodePush account is not needed to run the demo.
+Node 24, as `.nvmrc` names it, and Xcode 27 or Android Studio 2026.1.4, or newer. A HotCodePush account is not needed to run the demo.
 
 ### Run it
 

@@ -53,7 +53,7 @@ jobs:
   ios:
     name: Build the iOS simulator release app
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-latest
+    runs-on: xcode-27
     env:
       HOTCODEPUSH_TOKEN: ${{ secrets.HOTCODEPUSH_TOKEN }}
     steps:
