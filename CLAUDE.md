@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The HotCodePush Capacitor demo: a minimal Capacitor 8 app on `@hotcodepush/capacitor-live-updates`, the app that receives every update, the SDK's device test and the docs' screenshots.
+The HotCodePush Capacitor demo: a minimal Capacitor 9 app on `@hotcodepush/capacitor-live-updates`, the app that receives every update, the SDK's device test and the docs' screenshots.
 Stack: plain TypeScript with Vite, no framework; the iOS project on Swift Package Manager, the Android project on Gradle.
 
 The plan is the private `handbook` repo, checked out beside this one: `../handbook/docs/`.
@@ -29,6 +29,8 @@ ios/, android/               the native projects, committed; the copied web asse
 Run `npm run fmt` before every commit.
 The native builds: `xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' build` and `./gradlew assembleDebug` in `android/`, both after `npm run build && npx cap sync`; each runs the build step. `xcodebuild archive` with the same destination and `./gradlew assembleRelease` are the store builds that create the binary, the archived app at `<archive>/Products/Applications/App.app` and the release build signed with the debug key.
 
+The iOS jobs run on `xcode-27`, since Capacitor 9 needs Xcode 27 and `macos-latest` still ships 26.
+
 `release.yml` builds the downloads, the Android release APK and the iOS simulator app, on every merge to `main` with `HOTCODEPUSH_TOKEN`, so the build step writes the channel into the app.
 It stamps their label `v1`, publishes them as the GitHub release `build/<run number>`, the newest marked latest, and ships the OTA release after them, so a download always takes the newest release and shows the label on `main`.
 
@@ -42,7 +44,7 @@ The CLI is the `hotcodepush` devDependency, pinned to an exact npm release, so `
 
 ## Dependencies during the build phase
 
-The SDK is pinned to its published release, `0.1.0`, bumped by hand when the SDK releases.
+The SDK is pinned to its published release, `0.3.0`, bumped by hand when the SDK releases.
 The CLI is pinned to an exact npm release in `devDependencies`, and the release workflow reads that pin as `cli-version`, so one bump moves the native builds and the release together.
 The SDK's Android core comes from core-android's `maven` branch at the commit the SDK pins, a repository the plugin adds to every project of the app's build itself, so `android/build.gradle` lists nothing for it; its iOS core resolves through Swift Package Manager on its own.
 Every other dependency is pinned to an exact version and bumped by Renovate.
